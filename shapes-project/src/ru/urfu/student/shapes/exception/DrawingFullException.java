@@ -1,9 +1,8 @@
 package ru.urfu.student.shapes.exception;
 
-// Непроверяемое исключение: нарушено ограничение рисунка.
+// При заполнении рисунка новые фигуры не добавляются.
 public class DrawingFullException extends RuntimeException {
     public DrawingFullException(String message) {
         super(message);
     }
 }
-

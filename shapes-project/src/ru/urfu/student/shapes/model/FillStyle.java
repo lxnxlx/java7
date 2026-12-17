@@ -2,25 +2,19 @@ package ru.urfu.student.shapes.model;
 
 public enum FillStyle {
     SOLID("Сплошная"),
-    HATCHED("Штриховка"),
-    OUTLINE("Только контур");
+    OUTLINE("Контур");
 
-    private final String displayName;
+    private final String title;
 
-    FillStyle(String displayName) {
-        this.displayName = displayName;
+    FillStyle(String title) {
+        this.title = title;
     }
 
-    public String getDisplayName() {
-        return displayName;
-    }
-
-    public String drawingInstruction() {
+    // В зависимости от заливки меняется инструкция для рисования.
+    public String instruction() {
         return switch (this) {
-            case SOLID -> "Закрасить всю внутреннюю область";
-            case HATCHED -> "Заполнить внутреннюю область параллельными линиями";
-            case OUTLINE -> "Нарисовать только границу фигуры";
+            case SOLID -> title + " — закрасить фигуру";
+            case OUTLINE -> title + " — обвести границу";
         };
     }
 }
-

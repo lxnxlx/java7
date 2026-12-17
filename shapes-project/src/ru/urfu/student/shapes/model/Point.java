@@ -1,11 +1,12 @@
 package ru.urfu.student.shapes.model;
 
-// Запись неизменяема и может реализовывать интерфейсы.
+// Координаты после создания точки не меняются.
 public record Point(int x, int y) implements Comparable<Point> {
     @Override
     public int compareTo(Point other) {
-        int byX = Integer.compare(x, other.x);
-        return byX != 0 ? byX : Integer.compare(y, other.y);
+        if (x != other.x) {
+            return Integer.compare(x, other.x);
+        }
+        return Integer.compare(y, other.y);
     }
 }
-

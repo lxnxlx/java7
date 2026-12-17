@@ -1,38 +1,33 @@
 package ru.urfu.student.shapes.model;
 
-import java.util.Objects;
-
 public abstract class Shape implements Comparable<Shape> {
-    private final Point position;
-    private final FillStyle fillStyle;
+    private Point position;
+    private FillStyle style;
 
-    protected Shape(Point position, FillStyle fillStyle) {
-        this.position = Objects.requireNonNull(position, "Позиция фигуры обязательна.");
-        this.fillStyle = Objects.requireNonNull(fillStyle, "Стиль заливки обязателен.");
-    }
-
-    protected static void requirePositive(double value, String name) {
-        if (!Double.isFinite(value) || value <= 0) {
-            throw new IllegalArgumentException(
-                    name + " должен быть положительным конечным числом.");
-        }
+    protected Shape(Point position, FillStyle style) {
+        this.position = position;
+        this.style = style;
     }
 
     public Point getPosition() {
         return position;
     }
 
-    public FillStyle getFillStyle() {
-        return fillStyle;
+    public FillStyle getStyle() {
+        return style;
     }
 
-    public abstract double area();
+    public abstract double getArea();
 
-    public abstract String getName();
-
+    // Меньшая площадь идёт раньше при сортировке.
     @Override
     public int compareTo(Shape other) {
-        return Double.compare(area(), other.area());
+        return Double.compare(getArea(), other.getArea());
+    }
+
+    protected static void checkSize(double size) {
+        if (!Double.isFinite(size) || size <= 0) {
+            throw new IllegalArgumentException("Размер должен быть положительным числом.");
+        }
     }
 }
-

@@ -1,28 +1,25 @@
 package ru.urfu.student.shapes.model;
 
 public class Rectangle extends Shape {
-    private final double width;
-    private final double height;
+    private double width;
+    private double height;
 
-    public Rectangle(double width, double height, Point position, FillStyle fillStyle) {
-        super(position, fillStyle);
-        requirePositive(width, "Размер по ширине");
-        requirePositive(height, "Размер по высоте");
-        if (!Double.isFinite(width * height)) {
-            throw new IllegalArgumentException("Площадь прямоугольника слишком велика.");
-        }
+    public Rectangle(double width, double height, Point position, FillStyle style) {
+        super(position, style);
+        checkSize(width);
+        checkSize(height);
         this.width = width;
         this.height = height;
     }
 
+    // У каждой фигуры своя формула площади.
     @Override
-    public double area() {
+    public double getArea() {
         return width * height;
     }
 
     @Override
-    public String getName() {
+    public String toString() {
         return "Прямоугольник";
     }
 }
-
